@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestPilot AI</title>
+    <meta name="description" content="TestPilot AI: send API requests, generate tests with AI, run them deterministically." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var pref = "light";
+        try { pref = localStorage.getItem("tp-theme") || "light"; } catch (e) {}
+        var q = new URLSearchParams(location.search).get("theme"); if (q) pref = q;
+        var dark = pref === "system" ? !window.matchMedia("(prefers-color-scheme: light)").matches : pref === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        try {
+          document.documentElement.setAttribute("data-density", localStorage.getItem("tp-density") === "compact" ? "compact" : "comfortable");
+          if (localStorage.getItem("tp-motion") === "reduce") {
+            ["--t-fast", "--t-base", "--t-slow"].forEach(function (t) { document.documentElement.style.setProperty(t, "0ms"); });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
